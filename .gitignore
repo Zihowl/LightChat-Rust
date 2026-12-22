@@ -1,0 +1,56 @@
+# Using (**) wildcart to avoid directories in all sub-repos
+
+# Build and distribution directories
+**/build/
+**/nbbuild/
+**/dist/
+**/nbdist/
+
+# User-specific NetBeans
+**/nbproject/private/
+nbproject/private/
+build/
+dist/
+\nbproject\
+
+# NetBeans-specific temporary or generated files
+**/nbproject/Makefile-*.mk
+**/nbproject/Package-*.bash
+**/.nb-gradle/
+
+# Ignore user config
+**/nbactions.xml
+**/nb-configuration.xml
+
+# General Java artifacts
+*.class
+*.jar
+*.war
+*.ear
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs & templates
+*.log
+*.tmp
+*.bak
+
+# Server secrets
+ChatServer/.env
+
+# Client config (host del servidor)
+ChatClient/.env
+
+# SSH private keys
+*.pem
+*.key
+
+# Do not exclude lib/ (contains mysql-connector)
+!lib/*
+ChatClient/.env
+
+# Rust build artifacts
+**/target/

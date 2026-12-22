@@ -1,0 +1,27 @@
+# Servicio systemd para ejecutar el ChatServer en Rust 24/7.
+#
+# Instalación (una sola vez):
+#   sudo cp chatserver.service /etc/systemd/system/chatserver.service
+#   # Ajusta WorkingDirectory/ExecStart/User a tu despliegue:
+#   #   WorkingDirectory debe contener el .env
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now chatserver
+#
+# Ver logs:    journalctl -u chatserver -f
+# Reiniciar:   sudo systemctl restart chatserver
+
+[Unit]
+Description=LightChat ChatServer (Rust)
+After=network.target
+
+[Service]
+# Ajusta la ruta y el usuario a los de tu servidor.
+# El binario se obtiene con: cargo build --release (ChatServer/target/release/lightchat-server)
+WorkingDirectory=/opt/lightchat/ChatServer
+ExecStart=/opt/lightchat/lightchat-server
+User=zihowl
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
